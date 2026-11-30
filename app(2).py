@@ -2,8 +2,24 @@ import streamlit as st
 import numpy as np
 from PIL import Image
 import tensorflow as tf
-import hashlib
-from datetime import date
+import tensorflow as tf
+
+class CompatibleDepthwiseConv2D(tf.keras.layers.DepthwiseConv2D):
+    @classmethod
+    def from_config(cls, config):
+        config.pop("groups", None)
+        return cls(**config)
+
+
+@st.cache_resource
+def load_tm_model():
+    return tf.keras.models.load_model(
+        "keras_model.h5",
+        custom_objects={
+            "DepthwiseConv2D": CompatibleDepthwiseConv2D
+        },
+        compile=False
+    )
 
 # ---------------------------------------------------------
 # TAMAGOTCHI APP – Streamlit + Teachable Machine (Keras)
