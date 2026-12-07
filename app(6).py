@@ -1522,3 +1522,29 @@ st.markdown(
     unsafe_allow_html=True
 
 )
+
+import streamlit as st
+import traceback
+from ai_assistant import ask_gemini
+
+st.divider()
+st.header("🔧 Gemini Diagnose")
+
+st.write("Der Diagnosebereich wurde geladen.")
+
+if st.button("Gemini-Verbindung jetzt prüfen", key="gemini_diagnose"):
+    st.info("1. Der Button wurde angeklickt.")
+
+    try:
+        st.info("2. Gemini-Anfrage wird gestartet...")
+
+        antwort = ask_gemini(
+            "Antworte ausschließlich mit: Hallo! Gemini funktioniert."
+        )
+
+        st.success("3. Gemini hat geantwortet!")
+        st.write(antwort)
+
+    except Exception as e:
+        st.error("3. Gemini-Anfrage fehlgeschlagen.")
+        st.code(traceback.format_exc())
