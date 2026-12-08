@@ -1548,3 +1548,11 @@ if st.button("Gemini-Verbindung jetzt prüfen", key="gemini_diagnose"):
     except Exception as e:
         st.error("3. Gemini-Anfrage fehlgeschlagen.")
         st.code(traceback.format_exc())
+
+st.divider()
+st.header("🔧 GEMINI TEST")
+
+st.success("Der Diagnosebereich wurde geladen!")
+
+if st.button("TESTBUTTON"):
+    st.success("Der Button funktioniert!")
