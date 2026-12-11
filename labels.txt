@@ -1,0 +1,8 @@
+0 Müsli
+1 Pasta
+2 Burger und Pommes
+3 Salat
+4 Sandwich
+5 Snacks Salzig
+6 Reis
+7 Katoffeln
